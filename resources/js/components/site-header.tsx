@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 
 import { CommandMenu } from '@/components/command-menu';
+import { DiscordLink } from '@/components/discord-link';
 import { GithubLink } from '@/components/github-link';
 import { LogoMark } from '@/components/logo';
 import { MainNav } from '@/components/main-nav';
@@ -31,6 +32,7 @@ export function SiteHeader() {
                         <Separator orientation="vertical" className="mx-1 hidden h-4 md:block" />
                         <GithubLink />
                         <XLink />
+                        <DiscordLink />
                         <ModeSwitcher />
                     </div>
                 </div>
