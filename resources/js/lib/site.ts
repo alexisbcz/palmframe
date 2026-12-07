@@ -1,7 +1,7 @@
 export const SITE = {
     NAME: 'Palmframe',
     DESCRIPTION:
-        'A starter kit for building and publishing your own shadcn registry components. Fork, customize, and deploy.',
+        'Polished UI components, installed in minutes with Claude Code or Codex.',
     GITHUB: 'https://github.com/alexisbcz/palmframe',
     X: 'https://x.com/palmframe',
     AUTHOR: { NAME: 'Palmframe', URL: 'https://github.com/alexisbcz' },
