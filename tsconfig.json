@@ -1,0 +1,26 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "jsx": "react-jsx",
+        "strict": true,
+        "noEmit": true,
+        "isolatedModules": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "types": ["vite/client", "node", "@types/mdx"],
+        "paths": {
+            "@/*": ["./resources/js/*"]
+        },
+        "resolveJsonModule": true
+    },
+    "include": [
+        "resources/js/**/*.ts",
+        "resources/js/**/*.tsx",
+        "registry/**/*.ts",
+        "registry/**/*.tsx",
+        "vite.config.ts"
+    ]
+}

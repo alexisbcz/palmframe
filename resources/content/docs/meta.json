@@ -1,0 +1,6 @@
+{
+    "sections": [
+        { "title": "Get Started", "pages": ["index", "installation"] },
+        { "title": "Components", "pages": ["components/index", "components/your-component"] }
+    ]
+}

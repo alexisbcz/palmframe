@@ -1,0 +1,20 @@
+export const SITE = {
+    NAME: 'Palmframe',
+    DESCRIPTION:
+        'A starter kit for building and publishing your own shadcn registry components. Fork, customize, and deploy.',
+    GITHUB: 'https://github.com/alexisbcz/palmframe',
+    AUTHOR: { NAME: 'Palmframe', URL: 'https://github.com/alexisbcz' },
+} as const;
+
+export const ROUTES = {
+    HOME: '/',
+    DOCS: '/docs',
+    DOCS_INSTALLATION: '/docs/installation',
+    DOCS_COMPONENTS: '/docs/components',
+    LLMS: '/llms.txt',
+} as const;
+
+export const NAV_ITEMS = [
+    { href: ROUTES.DOCS, label: 'Docs' },
+    { href: ROUTES.DOCS_COMPONENTS, label: 'Components' },
+];

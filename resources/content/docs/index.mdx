@@ -1,0 +1,69 @@
+---
+title: Introduction
+description: A Laravel for Go template for building and publishing your own shadcn registry components.
+---
+
+A **ready-to-use template** for creating and publishing custom components to the [shadcn registry](https://ui.shadcn.com/docs/registry), served by [Laravel for Go](https://laravel.com/go/docs).
+
+## What You Get
+
+- **Simple structure** - One component file + one config file
+- **Documentation site** - MDX pages rendered through Inertia, indexed by Go
+- **Registry compatible** - Works with `npx shadcn add`
+- **Agent ready** - Go serves `llms.txt`, `llms-full.txt` and a `.md` variant of every docs page
+- **shadcn/ui** - Every component installed, built on Base UI with Hugeicons
+- **PostgreSQL** - A `compose.yaml` that runs PostgreSQL for local development
+- **Deploy ready** - One Go binary plus `public/`
+
+## Tech Stack
+
+- `Laravel for Go` + Inertia v3
+- `React 19` + `TypeScript`
+- `Tailwind CSS 4` + Vite Plus
+- `shadcn/ui` on `Base UI`, with `Hugeicons`
+- `MDX` + `shiki` + `rehype-pretty-code`
+
+## How It Works
+
+1. Edit your component at `registry/new-york/your-component.tsx`
+2. Update `registry.json` with your component name and details
+3. Run `npm run registry:build`
+
+That's it. Deploy your app and users can install your component:
+
+```bash
+npx shadcn@latest add https://your-site.com/r/your-component.json
+```
+
+## FAQ
+
+<Accordion multiple>
+
+<AccordionItem value="faq-1">
+<AccordionTrigger>Why copy/paste instead of npm packages?</AccordionTrigger>
+<AccordionContent>
+
+The shadcn philosophy gives you **ownership** of the code. You can customize components to your exact needs without fighting library constraints.
+
+</AccordionContent>
+</AccordionItem>
+
+<AccordionItem value="faq-2">
+<AccordionTrigger>Why Laravel for Go?</AccordionTrigger>
+<AccordionContent>
+
+The site compiles to a single Go binary that serves the docs, the registry JSON and the agent endpoints. You also get Laravel's routing, database, queues and auth when your registry grows into a product.
+
+</AccordionContent>
+</AccordionItem>
+
+<AccordionItem value="faq-3">
+<AccordionTrigger>Can I publish multiple components?</AccordionTrigger>
+<AccordionContent>
+
+Yes! Add more files to `registry/new-york/` and list them in `registry.json`.
+
+</AccordionContent>
+</AccordionItem>
+
+</Accordion>
