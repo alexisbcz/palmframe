@@ -35,7 +35,10 @@ export const mdxComponents: MDXComponents = {
         <h4 className={cn('mt-8 scroll-m-28 text-base font-medium tracking-tight', className)} {...props} />
     ),
     a: ({ className, href = '', ...props }) => {
-        const classes = cn('font-medium underline underline-offset-4', className);
+        const classes = cn(
+            'font-medium text-amber-600 underline decoration-amber-600/40 underline-offset-4 transition-colors hover:decoration-amber-600 dark:text-amber-400 dark:decoration-amber-400/40 dark:hover:decoration-amber-400',
+            className,
+        );
         return href.startsWith('/') ? (
             <Link href={href} className={classes} {...props} />
         ) : (

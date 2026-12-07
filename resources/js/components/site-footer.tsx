@@ -11,7 +11,7 @@ export function SiteFooter() {
                             href="https://laravel.com/go/docs"
                             target="_blank"
                             rel="noreferrer"
-                            className="font-medium underline underline-offset-4"
+                            className="font-medium text-amber-600 underline decoration-amber-600/40 underline-offset-4 transition-colors hover:decoration-amber-600 dark:text-amber-400 dark:decoration-amber-400/40 dark:hover:decoration-amber-400"
                         >
                             Laravel for Go
                         </a>{' '}
@@ -20,7 +20,7 @@ export function SiteFooter() {
                             href="https://ui.shadcn.com"
                             target="_blank"
                             rel="noreferrer"
-                            className="font-medium underline underline-offset-4"
+                            className="font-medium text-amber-600 underline decoration-amber-600/40 underline-offset-4 transition-colors hover:decoration-amber-600 dark:text-amber-400 dark:decoration-amber-400/40 dark:hover:decoration-amber-400"
                         >
                             shadcn/ui
                         </a>
@@ -29,7 +29,7 @@ export function SiteFooter() {
                             href={SITE.GITHUB}
                             target="_blank"
                             rel="noreferrer"
-                            className="font-medium underline underline-offset-4"
+                            className="font-medium text-amber-600 underline decoration-amber-600/40 underline-offset-4 transition-colors hover:decoration-amber-600 dark:text-amber-400 dark:decoration-amber-400/40 dark:hover:decoration-amber-400"
                         >
                             GitHub
                         </a>
