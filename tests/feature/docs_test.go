@@ -3,17 +3,21 @@ package feature_test
 import (
 	"testing"
 
+	"go.laravel.com/httpclienttest"
+
 	"app/tests"
 )
 
 func TestTheHomePageRenders(t *testing.T) {
 	client := tests.New(t)
+	httpclienttest.New(client).PreventStrayRequests()
 
 	client.Get("/").AssertOK().AssertInertia("Home")
 }
 
 func TestADocsPageRendersWithItsNeighbours(t *testing.T) {
 	client := tests.New(t)
+	httpclienttest.New(client).PreventStrayRequests()
 
 	client.Get("/docs/installation").
 		AssertOK().
@@ -25,6 +29,7 @@ func TestADocsPageRendersWithItsNeighbours(t *testing.T) {
 
 func TestADocsPageIsServedAsMarkdown(t *testing.T) {
 	client := tests.New(t)
+	httpclienttest.New(client).PreventStrayRequests()
 
 	client.Get("/docs/installation.md").AssertOK().AssertHeader("Content-Type", "text/markdown; charset=utf-8")
 	client.Get("/docs.md").AssertOK()
@@ -32,12 +37,14 @@ func TestADocsPageIsServedAsMarkdown(t *testing.T) {
 
 func TestAnUnknownDocsPageIsNotFound(t *testing.T) {
 	client := tests.New(t)
+	httpclienttest.New(client).PreventStrayRequests()
 
 	client.Get("/docs/missing").AssertNotFound()
 }
 
 func TestLLMsTxtListsEveryDocsPage(t *testing.T) {
 	client := tests.New(t)
+	httpclienttest.New(client).PreventStrayRequests()
 
 	client.Get("/llms.txt").AssertOK().AssertSee("/docs/components/your-component.md")
 }

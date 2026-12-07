@@ -10,6 +10,7 @@ import (
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
 
+	"app/actions"
 	"app/commands"
 	"app/database/migrations"
 	"app/database/schema"
@@ -69,9 +70,10 @@ func Options() laravel.Options {
 
 func share(r *web.Request) (inertia.Props, error) {
 	return inertia.Props{
-		"name":   config.From(r).App.Name,
-		"url":    config.From(r).App.URL,
-		"status": r.Session().Get("status"),
-		"docs":   docs.Sections(),
+		"name":        config.From(r).App.Name,
+		"url":         config.From(r).App.URL,
+		"status":      r.Session().Get("status"),
+		"docs":        docs.Sections(),
+		"githubStars": inertia.Lazy(actions.GitHubStars),
 	}, nil
 }
