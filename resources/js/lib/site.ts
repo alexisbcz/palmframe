@@ -1,7 +1,6 @@
 export const SITE = {
     NAME: 'Palmframe',
-    DESCRIPTION:
-        'Polished UI components, installed in minutes with Claude Code or Codex.',
+    DESCRIPTION: 'Polished UI components, installed in minutes with Claude Code or Codex.',
     GITHUB: 'https://github.com/alexisbcz/palmframe',
     X: 'https://x.com/palmframe',
     AUTHOR: { NAME: 'Palmframe', URL: 'https://github.com/alexisbcz' },

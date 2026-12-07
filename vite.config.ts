@@ -3,12 +3,13 @@ import inertia from '@inertiajs/vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
-import rehypePrettyCode from 'rehype-pretty-code';
 import rehypeSlug from 'rehype-slug';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkGfm from 'remark-gfm';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import { defineConfig, lazyPlugins } from 'vite-plus';
+
+import rehypeHighlights from './resources/js/lib/rehype-highlights';
 
 export default defineConfig({
     lint: {
@@ -33,13 +34,7 @@ export default defineConfig({
             ...mdx({
                 providerImportSource: '@mdx-js/react',
                 remarkPlugins: [remarkGfm, remarkFrontmatter, remarkMdxFrontmatter],
-                rehypePlugins: [
-                    rehypeSlug,
-                    [
-                        rehypePrettyCode,
-                        { theme: { light: 'github-light', dark: 'github-dark' }, keepBackground: false },
-                    ],
-                ],
+                rehypePlugins: [rehypeSlug, rehypeHighlights],
             }),
         },
         react({ include: /\.(mdx|js|jsx|ts|tsx)$/ }),

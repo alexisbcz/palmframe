@@ -1,22 +1,23 @@
+import { createHighlighter } from '@pierre/highlights/core';
+import githubDark from '@pierre/highlights/themes/github-dark';
+import githubLight from '@pierre/highlights/themes/github-light';
 import * as React from 'react';
-import { createHighlighterCore, type GrammarState, type HighlighterCore } from 'shiki/core';
-import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 
 // Add the languages you need. Each one loads the first time it is used.
 const languages = {
-    bash: () => import('shiki/langs/shellscript.mjs'),
-    css: () => import('shiki/langs/css.mjs'),
-    diff: () => import('shiki/langs/diff.mjs'),
-    html: () => import('shiki/langs/html.mjs'),
-    javascript: () => import('shiki/langs/javascript.mjs'),
-    json: () => import('shiki/langs/json.mjs'),
-    jsx: () => import('shiki/langs/jsx.mjs'),
-    markdown: () => import('shiki/langs/markdown.mjs'),
-    python: () => import('shiki/langs/python.mjs'),
-    sql: () => import('shiki/langs/sql.mjs'),
-    tsx: () => import('shiki/langs/tsx.mjs'),
-    typescript: () => import('shiki/langs/typescript.mjs'),
-    yaml: () => import('shiki/langs/yaml.mjs'),
+    bash: () => import('@pierre/highlights/langs/shellscript'),
+    css: () => import('@pierre/highlights/langs/css'),
+    diff: () => import('@pierre/highlights/langs/diff'),
+    html: () => import('@pierre/highlights/langs/html'),
+    javascript: () => import('@pierre/highlights/langs/javascript'),
+    json: () => import('@pierre/highlights/langs/json'),
+    jsx: () => import('@pierre/highlights/langs/jsx'),
+    markdown: () => import('@pierre/highlights/langs/markdown'),
+    python: () => import('@pierre/highlights/langs/python'),
+    sql: () => import('@pierre/highlights/langs/sql'),
+    tsx: () => import('@pierre/highlights/langs/tsx'),
+    typescript: () => import('@pierre/highlights/langs/typescript'),
+    yaml: () => import('@pierre/highlights/langs/yaml'),
 };
 
 const aliases: Record<string, keyof typeof languages> = {
@@ -31,17 +32,7 @@ const aliases: Record<string, keyof typeof languages> = {
     zsh: 'bash',
 };
 
-let highlighter: Promise<HighlighterCore> | undefined;
-
-function getHighlighter() {
-    highlighter ??= createHighlighterCore({
-        themes: [import('shiki/themes/github-light.mjs'), import('shiki/themes/github-dark.mjs')],
-        langs: [],
-        engine: createJavaScriptRegexEngine({ forgiving: true }),
-    });
-
-    return highlighter;
-}
+const highlighters = new Map<string, ReturnType<typeof createHighlighter>>();
 
 function getLanguage(language: string) {
     const name = language.toLowerCase();
@@ -57,6 +48,19 @@ function getLanguage(language: string) {
     return aliases[name] ?? null;
 }
 
+function getHighlighter(lang: keyof typeof languages | 'ansi') {
+    let highlighter = highlighters.get(lang);
+
+    if (!highlighter) {
+        highlighter = (
+            lang === 'ansi' ? Promise.resolve([]) : languages[lang]().then((module) => [module.default])
+        ).then((langs) => createHighlighter({ langs, themes: [githubLight, githubDark] }));
+        highlighters.set(lang, highlighter);
+    }
+
+    return highlighter;
+}
+
 // Loads a language and returns a highlighter for it, or null for a language
 // that is not listed.
 export async function loadHighlighter(language: string) {
@@ -66,42 +70,28 @@ export async function loadHighlighter(language: string) {
         return null;
     }
 
-    const shiki = await getHighlighter();
-
-    if (lang !== 'ansi' && !shiki.getLoadedLanguages().includes(lang)) {
-        await shiki.loadLanguage(languages[lang]);
-    }
+    const highlighter = await getHighlighter(lang);
 
     return {
-        // Returns one React node per line, and the grammar state after the last
-        // line. Pass that state back to continue where the code left off.
-        highlight(code: string, state?: GrammarState) {
-            const tokenize = (text: string) =>
-                shiki.codeToTokens(text, {
-                    lang,
-                    themes: { light: 'github-light', dark: 'github-dark' },
-                    defaultColor: false,
-                    grammarState: state,
-                }).tokens;
+        // Returns one React node per line.
+        highlight(code: string) {
+            const { tokens } = highlighter.codeToTokens(code, {
+                lang: lang === 'bash' ? 'shellscript' : lang,
+                themes: { light: 'github-light', dark: 'github-dark' },
+                defaultColor: false,
+            });
 
-            // ANSI has no grammar state, so each line is tokenized on its own and
-            // gets the same colors whether it arrives in one piece or streams.
-            const tokens = lang === 'ansi' ? code.split('\n').flatMap((line) => tokenize(line)) : tokenize(code);
-
-            return {
-                lines: tokens.map((line) =>
-                    line.map((token, index) => (
-                        <span
-                            key={index}
-                            style={token.htmlStyle as React.CSSProperties}
-                            className="text-(--shiki-light) dark:text-(--shiki-dark)"
-                        >
-                            {token.content}
-                        </span>
-                    )),
-                ),
-                state: shiki.getLastGrammarState(tokens),
-            };
+            return tokens.map((line) =>
+                line.map((token, index) => (
+                    <span
+                        key={index}
+                        style={token.htmlStyle as React.CSSProperties}
+                        className="text-(--hls-light) dark:text-(--hls-dark)"
+                    >
+                        {token.content}
+                    </span>
+                )),
+            );
         },
     };
 }
@@ -110,5 +100,5 @@ export async function loadHighlighter(language: string) {
 export async function highlightCode(code: string, language: string) {
     const highlighter = await loadHighlighter(language);
 
-    return highlighter ? highlighter.highlight(code).lines : null;
+    return highlighter ? highlighter.highlight(code) : null;
 }

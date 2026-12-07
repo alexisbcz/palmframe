@@ -212,11 +212,11 @@
     }
 
     [data-line] span {
-        color: var(--shiki-light);
+        color: var(--hls-light);
     }
 
     .dark [data-line] span {
-        color: var(--shiki-dark);
+        color: var(--hls-dark);
     }
 
     [data-highlighted-line] {
