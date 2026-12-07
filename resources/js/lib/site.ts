@@ -3,6 +3,7 @@ export const SITE = {
     DESCRIPTION:
         'A starter kit for building and publishing your own shadcn registry components. Fork, customize, and deploy.',
     GITHUB: 'https://github.com/alexisbcz/palmframe',
+    X: 'https://x.com/palmframe',
     AUTHOR: { NAME: 'Palmframe', URL: 'https://github.com/alexisbcz' },
 } as const;
 
