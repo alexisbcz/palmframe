@@ -2,14 +2,14 @@
 
 Tasteful UI components for React, installed in minutes with Claude Code or Codex.
 
-Palmframe is a [shadcn registry](https://ui.shadcn.com/docs/registry): each component is published as JSON that the shadcn CLI copies into your project. The site at [palmframe.com](https://palmframe.com) hosts the registry, the documentation and the agent endpoints.
+Palmframe is a [shadcn registry](https://ui.shadcn.com/docs/registry): each component is published as JSON that the shadcn CLI copies into your project. The site at [www.palmframe.com](https://www.palmframe.com) hosts the registry, the documentation and the agent endpoints.
 
 ## Using a component
 
 In a project set up with [shadcn/ui](https://ui.shadcn.com/docs/installation):
 
 ```bash
-npx shadcn@latest add https://palmframe.com/r/inset-card.json
+npx shadcn@latest add https://www.palmframe.com/r/inset-card.json
 ```
 
 Or add the registry to `components.json` and install by name:
@@ -17,7 +17,7 @@ Or add the registry to `components.json` and install by name:
 ```json
 {
   "registries": {
-    "@palmframe": "https://palmframe.com/r/{name}.json"
+    "@palmframe": "https://www.palmframe.com/r/{name}.json"
   }
 }
 ```
@@ -26,7 +26,7 @@ Or add the registry to `components.json` and install by name:
 npx shadcn@latest add @palmframe/inset-card
 ```
 
-Agents can read [`/llms.txt`](https://palmframe.com/llms.txt), [`/llms-full.txt`](https://palmframe.com/llms-full.txt) or the `.md` version of any docs page.
+Agents can read [`/llms.txt`](https://www.palmframe.com/llms.txt), [`/llms-full.txt`](https://www.palmframe.com/llms-full.txt) or the `.md` version of any docs page.
 
 ## How the site is built
 
@@ -60,7 +60,7 @@ The docs are embedded in the Go binary, and air only watches `.go` files: after 
 
 ## Deployment
 
-Every push to `master` deploys to palmframe.com. To build by hand:
+Every push to `master` deploys to www.palmframe.com. To build by hand:
 
 ```bash
 npm run build               # registry:build + Vite

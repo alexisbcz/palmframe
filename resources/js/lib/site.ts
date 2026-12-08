@@ -3,7 +3,7 @@ export const SITE = {
     DESCRIPTION: 'Polished UI components, installed in minutes with Claude Code or Codex.',
     GITHUB: 'https://github.com/alexisbcz/palmframe',
     X: 'https://x.com/palmframe',
-    DISCORD: 'https://palmframe.com/discord',
+    DISCORD: 'https://www.palmframe.com/discord',
     AUTHOR: { NAME: 'Palmframe', URL: 'https://github.com/alexisbcz' },
 } as const;
 

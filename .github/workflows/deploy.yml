@@ -1,6 +1,6 @@
 name: Deploy
 
-# Every push to master goes live on https://palmframe.com.
+# Every push to master goes live on https://www.palmframe.com.
 # The runner only asks the server to deploy the commit; the server fetches,
 # builds and switches over itself (deploy/deploy.sh). Secrets live in the
 # "production" environment, which only master can use.
@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 30
     environment:
       name: production
-      url: https://palmframe.com
+      url: https://www.palmframe.com
     steps:
       - name: Deploy over SSH
         env:
