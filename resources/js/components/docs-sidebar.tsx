@@ -58,7 +58,7 @@ export function DocsSidebar() {
                 <CommandMenu
                     navItems={NAV_ITEMS}
                     label="Search..."
-                    className="bg-sidebar-accent hover:bg-sidebar-accent/80 md:w-full lg:w-full xl:w-full dark:bg-sidebar-accent dark:hover:bg-sidebar-accent/80 [&_kbd]:bg-sidebar"
+                    className="bg-background ring-1 ring-foreground/10 hover:bg-background/60 md:w-full lg:w-full xl:w-full dark:bg-sidebar-accent dark:ring-0 dark:hover:bg-sidebar-accent/80 [&_kbd]:bg-muted dark:[&_kbd]:bg-sidebar"
                 />
             </SidebarHeader>
             <SidebarContent className="no-scrollbar">

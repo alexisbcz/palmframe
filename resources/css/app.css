@@ -52,7 +52,6 @@
     --color-code-foreground: var(--code-foreground);
     --color-code-highlight: var(--code-highlight);
     --color-selection: var(--selection);
-    --color-selection-foreground: var(--selection-foreground);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -101,8 +100,7 @@
     --code: var(--surface);
     --code-foreground: var(--surface-foreground);
     --code-highlight: oklch(0.96 0 0);
-    --selection: oklch(0.145 0 0);
-    --selection-foreground: oklch(1 0 0);
+    --selection: color-mix(in oklab, var(--color-amber-300) 40%, transparent);
 }
 
 .dark {
@@ -142,8 +140,7 @@
     --code: var(--surface);
     --code-foreground: var(--surface-foreground);
     --code-highlight: oklch(0.27 0 0);
-    --selection: oklch(0.922 0 0);
-    --selection-foreground: oklch(0.205 0 0);
+    --selection: color-mix(in oklab, var(--color-amber-300) 25%, transparent);
 }
 
 @layer base {
@@ -151,7 +148,7 @@
         @apply border-border outline-ring/50;
     }
     ::selection {
-        @apply bg-selection text-selection-foreground;
+        @apply bg-selection;
     }
     html {
         @apply overscroll-y-none scroll-smooth font-sans;

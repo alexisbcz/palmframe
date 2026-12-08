@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
-	"regexp"
 	"strings"
 
 	"app/resources"
@@ -19,7 +18,7 @@ type Page struct {
 	Title       string `json:"title"`
 	Description string `json:"description"`
 	URL         string `json:"url"`
-	Markdown    string `json:"-"`
+	body        string
 }
 
 type Section struct {
@@ -126,7 +125,7 @@ func parse(files fs.FS, file string) (Page, error) {
 	}
 
 	slug := strings.TrimSuffix(strings.TrimSuffix(file, "index"), "/")
-	page := Page{Slug: slug, URL: strings.TrimSuffix("/docs/"+slug, "/"), Markdown: markdown(body)}
+	page := Page{Slug: slug, URL: strings.TrimSuffix("/docs/"+slug, "/"), body: body}
 
 	scanner := bufio.NewScanner(strings.NewReader(front))
 	for scanner.Scan() {
@@ -144,11 +143,4 @@ func parse(files fs.FS, file string) (Page, error) {
 	}
 
 	return page, nil
-}
-
-var importLine = regexp.MustCompile(`(?m)^import .*\n`)
-
-// markdown strips the MDX-only import statements so agents read plain Markdown.
-func markdown(body string) string {
-	return strings.TrimSpace(importLine.ReplaceAllString(body, "")) + "\n"
 }

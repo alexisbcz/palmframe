@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"strings"
 
+	"go.laravel.com/config"
 	"go.laravel.com/head"
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
@@ -25,7 +26,7 @@ func Show(r *web.Request) *web.Response {
 	}
 
 	if wantsMarkdown {
-		return web.Text("# "+page.Title+"\n\n"+page.Description+"\n\n"+page.Markdown).
+		return web.Text(page.Markdown(config.From(r).App.URL)).
 			WithHeader("Content-Type", "text/markdown; charset=utf-8")
 	}
 

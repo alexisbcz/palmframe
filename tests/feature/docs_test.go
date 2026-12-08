@@ -24,7 +24,7 @@ func TestADocsPageRendersWithItsNeighbours(t *testing.T) {
 		AssertInertia("Docs/Show").
 		AssertProp("page.title", "Installation").
 		AssertProp("previous.url", "/docs").
-		AssertProp("next.url", "/docs/components")
+		AssertProp("next.url", "/docs/theming")
 }
 
 func TestADocsPageIsServedAsMarkdown(t *testing.T) {
@@ -46,5 +46,23 @@ func TestLLMsTxtListsEveryDocsPage(t *testing.T) {
 	client := tests.New(t)
 	httpclienttest.New(client).PreventStrayRequests()
 
-	client.Get("/llms.txt").AssertOK().AssertSee("/docs/components/inset-card.md")
+	client.Get("/llms.txt").
+		AssertOK().
+		AssertSee("## How to add a component").
+		AssertSee("/docs/components/inset-card.md").
+		AssertSee("/llms-full.txt")
+}
+
+func TestMarkdownPagesTurnMDXComponentsIntoMarkdown(t *testing.T) {
+	client := tests.New(t)
+	httpclienttest.New(client).PreventStrayRequests()
+
+	client.Get("/docs/components/inset-card.md").
+		AssertOK().
+		AssertSee("npx shadcn@latest add").
+		AssertSee(`import { InsetCard } from "@/components/ui/inset-card";`).
+		AssertDontSee("<InstallCommand").
+		AssertDontSee("<ComponentPreview")
+
+	client.Get("/docs/components.md").AssertSee("[Inset Card]")
 }

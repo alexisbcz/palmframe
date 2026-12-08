@@ -1,9 +1,9 @@
 package full
 
 import (
-	"fmt"
 	"strings"
 
+	"go.laravel.com/config"
 	"go.laravel.com/web"
 
 	"app/docs"
@@ -11,10 +11,12 @@ import (
 
 // Show serves /llms-full.txt: every docs page concatenated as Markdown.
 func Show(r *web.Request) *web.Response {
-	var b strings.Builder
+	url := config.From(r).App.URL
+
+	pages := make([]string, 0, len(docs.All()))
 	for _, page := range docs.All() {
-		fmt.Fprintf(&b, "# %s\n\n%s\n\n%s\n", page.Title, page.Description, page.Markdown)
+		pages = append(pages, page.Markdown(url))
 	}
 
-	return web.Text(b.String()).WithHeader("Content-Type", "text/plain; charset=utf-8")
+	return web.Text(strings.Join(pages, "\n---\n\n")).WithHeader("Content-Type", "text/plain; charset=utf-8")
 }

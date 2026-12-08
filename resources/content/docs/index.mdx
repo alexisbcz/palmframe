@@ -1,69 +1,29 @@
 ---
 title: Introduction
-description: A Laravel for Go template for building and publishing your own shadcn registry components.
+description: What Palmframe is, how it is organized and how to read a component page.
 ---
 
-A **ready-to-use template** for creating and publishing custom components to the [shadcn registry](https://ui.shadcn.com/docs/registry), served by [Laravel for Go](https://laravel.com/go/docs).
+Palmframe is a collection of tasteful React components, distributed as a [shadcn registry](https://ui.shadcn.com/docs/registry). Each component is one `.tsx` file that the shadcn CLI copies into your project, so the code is yours to read and change.
 
-## What You Get
+Every component is free and open source under the MIT license.
 
-- **Simple structure** - One component file + one config file
-- **Documentation site** - MDX pages rendered through Inertia, indexed by Go
-- **Registry compatible** - Works with `npx shadcn add`
-- **Agent ready** - Go serves `llms.txt`, `llms-full.txt` and a `.md` variant of every docs page
-- **shadcn/ui** - Every component installed, built on Base UI with Hugeicons
-- **PostgreSQL** - A `compose.yaml` that runs PostgreSQL for local development
-- **Deploy ready** - One Go binary plus `public/`
+## How it is organized
 
-## Tech Stack
+- **Components** live in a single registry. Each one installs to `components/ui/<name>.tsx`.
+- **Built on shadcn/ui.** Components use Tailwind CSS 4, the `cn` helper and the shadcn theme variables, so they sit next to the components you already have.
+- **One file, few dependencies.** When a component needs another shadcn component, the CLI installs it for you.
 
-- `Laravel for Go` + Inertia v3
-- `React 19` + `TypeScript`
-- `Tailwind CSS 4` + Vite Plus
-- `shadcn/ui` on `Base UI`, with `Hugeicons`
-- `MDX` + `@pierre/highlights`
+## Reading a component page
 
-## How It Works
+Every component page follows the same order:
 
-1. Edit your component at `registry/new-york/your-component.tsx`
-2. Update `registry.json` with your component name and details
-3. Run `npm run registry:build`
+1. **Preview** - the component running with real content. Switch to **Code** to read its full source.
+2. **Installation** - the install command, in your package manager.
+3. **Usage** - a minimal example to start from.
+4. **Props** - every prop, its type and what it does.
 
-That's it. Deploy your app and users can install your component:
+## Next steps
 
-```bash
-npx shadcn@latest add https://your-site.com/r/your-component.json
-```
-
-## FAQ
-
-<Accordion multiple>
-
-<AccordionItem value="faq-1">
-<AccordionTrigger>Why copy/paste instead of npm packages?</AccordionTrigger>
-<AccordionContent>
-
-The shadcn philosophy gives you **ownership** of the code. You can customize components to your exact needs without fighting library constraints.
-
-</AccordionContent>
-</AccordionItem>
-
-<AccordionItem value="faq-2">
-<AccordionTrigger>Why Laravel for Go?</AccordionTrigger>
-<AccordionContent>
-
-The site compiles to a single Go binary that serves the docs, the registry JSON and the agent endpoints. You also get Laravel's routing, database, queues and auth when your registry grows into a product.
-
-</AccordionContent>
-</AccordionItem>
-
-<AccordionItem value="faq-3">
-<AccordionTrigger>Can I publish multiple components?</AccordionTrigger>
-<AccordionContent>
-
-Yes! Add more files to `registry/new-york/` and list them in `registry.json`.
-
-</AccordionContent>
-</AccordionItem>
-
-</Accordion>
+- [Install](/docs/installation) your first component.
+- [Theme](/docs/theming) components to match your brand.
+- [Use Palmframe with AI](/docs/ai) in Claude Code or Codex.

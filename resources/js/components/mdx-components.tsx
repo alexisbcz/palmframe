@@ -39,7 +39,7 @@ export const mdxComponents: MDXComponents = {
             'font-medium text-amber-600 underline decoration-amber-600/40 underline-offset-4 transition-colors hover:decoration-amber-600 dark:text-amber-400 dark:decoration-amber-400/40 dark:hover:decoration-amber-400',
             className,
         );
-        return href.startsWith('/') ? (
+        return href.startsWith('/') && !/\.(md|txt|json)(#.*)?$/.test(href) ? (
             <Link href={href} className={classes} {...props} />
         ) : (
             <a

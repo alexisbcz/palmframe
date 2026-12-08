@@ -1,9 +1,9 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
 export const PACKAGE_MANAGERS = {
-    pnpm: 'pnpm dlx',
     npm: 'npx',
     yarn: 'yarn',
+    pnpm: 'pnpm dlx',
     bun: 'bunx --bun',
 } as const;
 

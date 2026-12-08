@@ -1,111 +1,50 @@
 ---
 title: Installation
-description: How to use this template to build your own shadcn component.
+description: Install components with the shadcn CLI or by copying a single file.
 ---
 
-## Building Your Component
+## Requirements
 
-### 1. Requirements
-
-Go 1.27+, Node.js LTS, the [Laravel CLI](https://laravel.com/go/docs/installation) and Docker (for the development database).
-
-### 2. Install Dependencies
+A React 19 project with Tailwind CSS 4 and [shadcn/ui](https://ui.shadcn.com/docs/installation) set up. If your project has no `components.json` yet, run:
 
 ```bash
-npm install
-cp .env.example .env
+npx shadcn@latest init
 ```
 
-### 3. Start PostgreSQL and migrate
+## shadcn CLI
 
-The `compose.yaml` file runs PostgreSQL for local development only. In production, point `DATABASE_URL` at your own database.
+Every component page has its install command. For example:
 
-```bash
-docker compose up -d
-laravel migrate
-laravel dev
-```
+<InstallCommand name="inset-card" />
 
-### 4. Create Your Component
+The file lands in `components/ui`, and any shadcn components it depends on are installed with it.
 
-Replace the placeholder at `registry/new-york/your-component.tsx`:
+## Short names
 
-```tsx title="registry/new-york/my-button.tsx"
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+Add Palmframe to the `registries` in your `components.json`:
 
-export interface MyButtonProps extends ComponentProps<"button"> {
-  variant?: "default" | "outline";
-}
-
-export function MyButton({ className, variant = "default", ...props }: MyButtonProps) {
-  return (
-    <button
-      className={cn(
-        "rounded-md px-4 py-2 font-medium",
-        variant === "default" && "bg-primary text-primary-foreground",
-        variant === "outline" && "border border-input",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-```
-
-### 5. Update registry.json
-
-```json title="registry.json"
+```json title="components.json"
 {
-  "name": "your-name/your-registry",
-  "homepage": "https://your-site.com",
-  "items": [
-    {
-      "name": "my-button",
-      "type": "registry:ui",
-      "title": "My Button",
-      "description": "A custom button component.",
-      "files": [
-        {
-          "path": "registry/new-york/my-button.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/my-button.tsx"
-        }
-      ]
-    }
-  ]
+  "registries": {
+    "@palmframe": "https://palmframe.com/r/{name}.json"
+  }
 }
 ```
 
-Then add a docs page in `resources/content/docs/components/` and list it in `resources/content/docs/meta.json`.
-
-### 6. Build & Deploy
+Then install components by name:
 
 ```bash
-npm run build
-go build -o app .
-./app migrate --force
-./app
+npx shadcn@latest add @palmframe/inset-card
 ```
 
-`npm run build` runs `registry:build` first, which writes the registry JSON to `public/r`, where Laravel serves it as static files.
+## Copy the file
 
----
+Prefer not to use the CLI? Open a component page, switch the preview to **Code**, and paste the source into `components/ui/<name>.tsx`. It only expects the `cn` helper from `@/lib/utils`, which shadcn/ui sets up.
 
-## Installing Components
+## Use it
 
-To install a component from any registry built with this template:
-
-```bash
-npx shadcn@latest add https://example.com/r/my-button.json
-```
-
-Then use it:
+Import the component from `components/ui`:
 
 ```tsx
-import { MyButton } from "@/components/ui/my-button";
-
-export function Demo() {
-  return <MyButton variant="outline">Click me</MyButton>;
-}
+import { InsetCard } from "@/components/ui/inset-card";
 ```
