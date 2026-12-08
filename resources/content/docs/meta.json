@@ -1,6 +1,6 @@
 {
     "sections": [
-        { "title": "Get Started", "pages": ["index", "installation", "theming", "ai"] },
+        { "title": "Get Started", "pages": ["index", "installation", "theming", "agents"] },
         { "title": "Components", "pages": ["components/index", "components/inset-card"] }
     ]
 }

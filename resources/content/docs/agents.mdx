@@ -1,0 +1,50 @@
+---
+title: Using with agents
+description: llms.txt, Markdown pages, project instructions and prompts to let your coding agent find and add components.
+---
+
+Palmframe is written to be read by coding agents as easily as by people. Claude Code, Codex, Cursor or any agent that can fetch a URL can find a component, install it and use it.
+
+## llms.txt
+
+- [`/llms.txt`](/llms.txt) explains how to install components and lists every page with a one-line description.
+- [`/llms-full.txt`](/llms-full.txt) is the whole documentation in one file.
+
+## Markdown pages
+
+Add `.md` to any documentation URL to get the page as Markdown, such as [`/docs/components/inset-card.md`](/docs/components/inset-card.md). The **Copy Page** button at the top of every page copies the same Markdown, ready to paste into a prompt.
+
+## shadcn MCP server
+
+After adding the `@palmframe` registry to your `components.json` (see [Installation](/docs/installation#short-names)), the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) lets your agent browse and install Palmframe components by name. Set it up for your client:
+
+```bash
+npx shadcn@latest mcp init --client claude
+```
+
+## Project instructions
+
+Tell your agent about Palmframe once, in the instructions file it reads at the start of every session: `AGENTS.md` for Codex and most agents, `CLAUDE.md` for Claude Code.
+
+```md title="AGENTS.md"
+## UI components
+
+- Before building a UI component, check https://palmframe.com/llms.txt for one that fits.
+- Install Palmframe components with `npx shadcn@latest add @palmframe/<name>`.
+- Read the component's page (its URL with `.md` added) for usage and props.
+- Keep the component's own styles; only adapt content and props.
+```
+
+## Prompts
+
+Point your agent at the docs and describe the result you want:
+
+```text
+Read https://palmframe.com/llms.txt, then install the Palmframe inset card
+and use it for the profile settings form.
+```
+
+```text
+Install @palmframe/inset-card and rebuild the billing page with it.
+Keep the component's styles; only change content and props.
+```
