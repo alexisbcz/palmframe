@@ -1,4 +1,11 @@
-import { ArrowRight01Icon, File01Icon, Moon02Icon, Search01Icon, Sun03Icon } from '@hugeicons/core-free-icons';
+import {
+    AiBrain01Icon,
+    ArrowRight01Icon,
+    File01Icon,
+    Moon02Icon,
+    Search01Icon,
+    Sun03Icon,
+} from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { router, usePage } from '@inertiajs/react';
 import { useCallback, useEffect, useState } from 'react';
@@ -16,6 +23,7 @@ import {
 } from '@/components/ui/command';
 import { Kbd, KbdGroup } from '@/components/ui/kbd';
 import { useTheme } from '@/hooks/use-theme';
+import { ROUTES } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import type { SharedProps } from '@/types';
 
@@ -111,6 +119,19 @@ export function CommandMenu({
                                 ))}
                             </CommandGroup>
                         ))}
+                        <CommandGroup heading="For LLMs">
+                            {[ROUTES.LLMS, ROUTES.LLMS_FULL].map((href) => (
+                                <CommandItem
+                                    key={href}
+                                    value={`For LLMs ${href.slice(1)}`}
+                                    keywords={['llm', 'ai', 'agent', 'markdown']}
+                                    onSelect={() => run(() => window.open(href, '_blank', 'noopener'))}
+                                >
+                                    <HugeiconsIcon icon={AiBrain01Icon} strokeWidth={2} />
+                                    {href.slice(1)}
+                                </CommandItem>
+                            ))}
+                        </CommandGroup>
                         <CommandSeparator />
                         <CommandGroup heading="Theme">
                             <CommandItem onSelect={() => run(() => setTheme('light'))}>

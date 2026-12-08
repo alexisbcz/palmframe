@@ -63,7 +63,7 @@ export function DocsSidebar() {
             </SidebarHeader>
             <SidebarContent className="no-scrollbar">
                 <SidebarGroup>
-                    <SidebarGroupLabel>Docs</SidebarGroupLabel>
+                    <SidebarGroupLabel>Documentation</SidebarGroupLabel>
                     <SidebarGroupContent>
                         <SidebarMenu className="gap-1">
                             {TOP_LEVEL_SECTIONS.map(({ href, name }) => (

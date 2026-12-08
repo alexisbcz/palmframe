@@ -50,7 +50,7 @@ export default function Show({ page, previous, next }: Props) {
                             className="flex items-center gap-1.5 text-sm text-muted-foreground"
                         >
                             <Link href={ROUTES.DOCS} className="transition-colors hover:text-foreground">
-                                Docs
+                                Documentation
                             </Link>
                             <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} className="size-3.5" />
                             <span className="text-foreground">{page.title}</span>

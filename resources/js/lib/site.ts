@@ -13,9 +13,10 @@ export const ROUTES = {
     DOCS_INSTALLATION: '/docs/installation',
     DOCS_COMPONENTS: '/docs/components',
     LLMS: '/llms.txt',
+    LLMS_FULL: '/llms-full.txt',
 } as const;
 
 export const NAV_ITEMS = [
-    { href: ROUTES.DOCS, label: 'Docs' },
+    { href: ROUTES.DOCS, label: 'Documentation' },
     { href: ROUTES.DOCS_COMPONENTS, label: 'Components' },
 ];

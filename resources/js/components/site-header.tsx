@@ -1,14 +1,10 @@
 import { Link } from '@inertiajs/react';
 
 import { CommandMenu } from '@/components/command-menu';
-import { DiscordLink } from '@/components/discord-link';
-import { GithubLink } from '@/components/github-link';
+import { HeaderActions } from '@/components/header-actions';
 import { LogoMark } from '@/components/logo';
 import { MainNav } from '@/components/main-nav';
 import { MobileNav } from '@/components/mobile-nav';
-import { ModeSwitcher } from '@/components/mode-switcher';
-import { Separator } from '@/components/ui/separator';
-import { XLink } from '@/components/x-link';
 import { NAV_ITEMS, ROUTES, SITE } from '@/lib/site';
 
 export function SiteHeader() {
@@ -29,11 +25,7 @@ export function SiteHeader() {
                         <div className="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
                             <CommandMenu navItems={NAV_ITEMS} />
                         </div>
-                        <Separator orientation="vertical" className="mx-1 hidden h-4 md:block" />
-                        <GithubLink />
-                        <XLink />
-                        <DiscordLink />
-                        <ModeSwitcher />
+                        <HeaderActions />
                     </div>
                 </div>
             </div>
