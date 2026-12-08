@@ -1,0 +1,54 @@
+---
+title: Promo Badge
+description: A slanted, glossy badge in bold italic capitals, for the offer you want to push.
+---
+
+<ComponentPreview name="promo-badge" />
+
+## Installation
+
+<InstallCommand name="promo-badge" />
+
+## Usage
+
+```tsx
+import { CrownIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { PromoBadge } from "@/components/ui/promo-badge";
+
+export function PlanBadge() {
+  return (
+    <PromoBadge color="amber" icon={<HugeiconsIcon icon={CrownIcon} strokeWidth={2.5} />}>
+      Most popular
+    </PromoBadge>
+  );
+}
+```
+
+The label is set in Barlow ExtraBold Italic, whose tall, squared caps read like a sports sticker. Only the background is skewed: the letters use the font's real italic, so they follow the badge's slant without being stretched.
+
+Load the font once in your app:
+
+```bash
+npm i @fontsource/barlow
+```
+
+```css
+@import "@fontsource/barlow/800-italic.css";
+```
+
+Without it, the badge falls back to your sans in italic.
+
+An icon passed through `icon` is sized with the badge (12px or 14px), so Hugeicons and Lucide icons fit without extra classes.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `color` | `"sky" \| "violet" \| "rose" \| "amber" \| "emerald" \| "zinc"` | The background, built from Tailwind's palette: the 600 shade at the top, 500 at the bottom, and a 300 glow along the bottom edge. Defaults to `sky`. |
+| `size` | `"sm" \| "default"` | `sm` is 20px tall like shadcn's Badge; `default` is 24px, like an extra-small button. Text and icon scale with it. |
+| `icon` | `ReactNode` | Shown before the label. Defaults to a gem; pass `null` to hide it. |
+| `children` | `ReactNode` | The label. It is uppercased for you. |
+| `className` | `string` | Merged onto the badge. |
+
+Any other `<span>` prop is passed through.

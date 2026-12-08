@@ -1,6 +1,6 @@
 {
     "sections": [
         { "title": "Get Started", "pages": ["index", "installation", "theming", "agents"] },
-        { "title": "Components", "pages": ["components/index", "components/inset-card"] }
+        { "title": "Components", "pages": ["components/index", "components/inset-card", "components/promo-badge"] }
     ]
 }
