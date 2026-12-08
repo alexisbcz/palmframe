@@ -70,10 +70,11 @@ func Options() laravel.Options {
 
 func share(r *web.Request) (inertia.Props, error) {
 	return inertia.Props{
-		"name":        config.From(r).App.Name,
-		"url":         config.From(r).App.URL,
-		"status":      r.Session().Get("status"),
-		"docs":        docs.Sections(),
-		"githubStars": inertia.Lazy(actions.GitHubStars),
+		"name":          config.From(r).App.Name,
+		"url":           config.From(r).App.URL,
+		"status":        r.Session().Get("status"),
+		"docs":          docs.Sections(),
+		"githubStars":   inertia.Lazy(actions.GitHubStars),
+		"cossistantKey": services.From(r).Cossistant.PublicKey,
 	}, nil
 }

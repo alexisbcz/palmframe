@@ -16,5 +16,6 @@ export interface SharedProps {
     status?: string | null;
     docs: DocSection[];
     githubStars: number | null;
+    cossistantKey: string;
     [key: string]: unknown;
 }

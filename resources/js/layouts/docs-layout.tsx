@@ -1,5 +1,6 @@
 import { DocsSidebar } from '@/components/docs-sidebar';
 import { HeaderActions } from '@/components/header-actions';
+import { SupportWidget } from '@/components/support-widget';
 import { SidebarInset, SidebarProvider, SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 
@@ -11,6 +12,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
                 <DocsToolbar />
                 <div className="flex-1 pb-20 sm:pb-0">{children}</div>
             </SidebarInset>
+            <SupportWidget />
         </SidebarProvider>
     );
 }
