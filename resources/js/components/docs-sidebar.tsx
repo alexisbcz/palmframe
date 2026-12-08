@@ -1,16 +1,20 @@
 import { Link, usePage } from '@inertiajs/react';
 
+import { CommandMenu } from '@/components/command-menu';
+import { LogoMark } from '@/components/logo';
 import {
     Sidebar,
     SidebarContent,
     SidebarGroup,
     SidebarGroupContent,
     SidebarGroupLabel,
+    SidebarHeader,
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { ROUTES } from '@/lib/site';
+import { NAV_ITEMS, ROUTES, SITE } from '@/lib/site';
 import type { SharedProps } from '@/types';
 
 const TOP_LEVEL_SECTIONS = [
@@ -19,13 +23,14 @@ const TOP_LEVEL_SECTIONS = [
     { href: ROUTES.DOCS_COMPONENTS, name: 'Components' },
 ];
 
-const MENU_BUTTON =
-    'relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium data-active:border-accent data-active:bg-accent';
-
 function MenuLink({ href, label, active }: { href: string; label: string; active: boolean }) {
     return (
         <SidebarMenuItem>
-            <SidebarMenuButton className={MENU_BUTTON} isActive={active} render={<Link href={href} prefetch />}>
+            <SidebarMenuButton
+                className="h-8 text-muted-foreground data-active:font-normal data-active:text-foreground"
+                isActive={active}
+                render={<Link href={href} prefetch />}
+            >
                 {label}
             </SidebarMenuButton>
         </SidebarMenuItem>
@@ -41,13 +46,24 @@ export function DocsSidebar() {
         .filter((section) => section.pages.length > 0);
 
     return (
-        <Sidebar
-            collapsible="none"
-            className="sticky top-[calc(var(--header-height)+0.6rem)] z-30 hidden h-[calc(100svh-10rem)] flex-col overscroll-none bg-transparent text-sidebar-foreground lg:flex"
-        >
-            <SidebarContent className="no-scrollbar mx-auto w-48 overflow-x-hidden px-2">
-                <SidebarGroup className="pt-6">
-                    <SidebarGroupLabel className="font-medium text-muted-foreground">Sections</SidebarGroupLabel>
+        <Sidebar variant="inset">
+            <SidebarHeader className="gap-3">
+                <div className="flex items-center justify-between pl-2">
+                    <Link href={ROUTES.HOME} className="flex items-center gap-2 font-semibold tracking-tight">
+                        <LogoMark className="size-5" />
+                        {SITE.NAME}
+                    </Link>
+                    <SidebarTrigger className="hidden text-muted-foreground md:flex" />
+                </div>
+                <CommandMenu
+                    navItems={NAV_ITEMS}
+                    label="Search..."
+                    className="bg-sidebar-accent hover:bg-sidebar-accent/80 md:w-full lg:w-full xl:w-full dark:bg-sidebar-accent dark:hover:bg-sidebar-accent/80 [&_kbd]:bg-sidebar"
+                />
+            </SidebarHeader>
+            <SidebarContent className="no-scrollbar">
+                <SidebarGroup>
+                    <SidebarGroupLabel>Docs</SidebarGroupLabel>
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {TOP_LEVEL_SECTIONS.map(({ href, name }) => (
@@ -63,9 +79,7 @@ export function DocsSidebar() {
                 </SidebarGroup>
                 {sections.map((section) => (
                     <SidebarGroup key={section.title}>
-                        <SidebarGroupLabel className="font-medium text-muted-foreground">
-                            {section.title}
-                        </SidebarGroupLabel>
+                        <SidebarGroupLabel>{section.title}</SidebarGroupLabel>
                         <SidebarGroupContent>
                             <SidebarMenu>
                                 {section.pages.map((doc) => (

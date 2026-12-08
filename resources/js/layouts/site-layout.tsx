@@ -1,4 +1,3 @@
-import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -6,7 +5,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <div className="relative flex min-h-svh flex-col bg-background">
             <SiteHeader />
             <main className="flex flex-1 flex-col">{children}</main>
-            <SiteFooter />
         </div>
     );
 }

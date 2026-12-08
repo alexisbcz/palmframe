@@ -1,13 +1,35 @@
+import { DiscordLink } from '@/components/discord-link';
 import { DocsSidebar } from '@/components/docs-sidebar';
-import { SidebarProvider } from '@/components/ui/sidebar';
+import { GithubLink } from '@/components/github-link';
+import { ModeSwitcher } from '@/components/mode-switcher';
+import { SidebarInset, SidebarProvider, SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
+import { XLink } from '@/components/x-link';
+import { cn } from '@/lib/utils';
 
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
     return (
-        <div className="container-wrapper flex flex-1 flex-col px-2">
-            <SidebarProvider className="min-h-min flex-1 items-start px-0 [--sidebar-width:220px] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--sidebar-width:240px] lg:[--top-spacing:calc(var(--spacing)*4)]">
-                <DocsSidebar />
-                <div className="h-full w-full">{children}</div>
-            </SidebarProvider>
-        </div>
+        <SidebarProvider className="h-svh overflow-hidden [--sidebar-width:16rem]">
+            <DocsSidebar />
+            <SidebarInset scroll-region="" className="overflow-y-auto md:border">
+                <DocsToolbar />
+                <div className="flex-1 pb-20 sm:pb-0">{children}</div>
+            </SidebarInset>
+        </SidebarProvider>
+    );
+}
+
+function DocsToolbar() {
+    const { state } = useSidebar();
+
+    return (
+        <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 bg-background/80 px-4 backdrop-blur-sm">
+            <SidebarTrigger className={cn('text-muted-foreground', state === 'expanded' && 'md:hidden')} />
+            <div className="ml-auto flex items-center gap-1">
+                <ModeSwitcher />
+                <GithubLink />
+                <XLink />
+                <DiscordLink />
+            </div>
+        </header>
     );
 }

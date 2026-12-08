@@ -13,7 +13,7 @@ void createInertiaApp({
     },
     layout: (name) => {
         if (name === 'Error') return SiteLayout;
-        if (name.startsWith('Docs/')) return [SiteLayout, DocsLayout];
+        if (name.startsWith('Docs/')) return DocsLayout;
         return SiteLayout;
     },
     withApp: (app) => (

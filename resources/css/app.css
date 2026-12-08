@@ -64,7 +64,6 @@
 
 :root {
     --header-height: calc(var(--spacing) * 16);
-    --footer-height: calc(var(--spacing) * 14);
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);

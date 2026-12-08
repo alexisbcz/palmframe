@@ -9,6 +9,7 @@ import { DocsTableOfContents } from '@/components/docs-toc';
 import { mdxComponents } from '@/components/mdx-components';
 import { Button } from '@/components/ui/button';
 import { useCopy } from '@/hooks/use-copy';
+import { ROUTES } from '@/lib/site';
 import type { DocPage } from '@/types';
 
 const files = import.meta.glob<MDXContent>('../../../content/docs/**/*.mdx', { eager: true, import: 'default' });
@@ -42,9 +43,18 @@ export default function Show({ page, previous, next }: Props) {
     return (
         <div data-slot="docs" className="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full">
             <div className="flex min-w-0 flex-1 flex-col">
-                <div className="h-(--top-spacing) shrink-0" />
-                <div className="mx-auto flex w-full max-w-2xl min-w-0 flex-1 flex-col gap-8 px-4 py-6 text-neutral-800 md:px-0 lg:py-8 dark:text-neutral-300">
+                <div className="mx-auto flex w-full max-w-2xl min-w-0 flex-1 flex-col gap-8 px-4 pt-2 pb-6 text-neutral-800 md:px-0 lg:pb-8 dark:text-neutral-300">
                     <div className="flex flex-col gap-2">
+                        <nav
+                            aria-label="Breadcrumb"
+                            className="flex items-center gap-1.5 text-sm text-muted-foreground"
+                        >
+                            <Link href={ROUTES.DOCS} className="transition-colors hover:text-foreground">
+                                Docs
+                            </Link>
+                            <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} className="size-3.5" />
+                            <span className="text-foreground">{page.title}</span>
+                        </nav>
                         <div className="flex items-center justify-between">
                             <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight text-foreground sm:text-3xl xl:text-4xl">
                                 {page.title}
@@ -126,8 +136,7 @@ export default function Show({ page, previous, next }: Props) {
                     )}
                 </div>
             </div>
-            <div className="sticky top-[calc(var(--header-height)+1px)] z-30 ml-auto hidden h-[calc(100svh-var(--footer-height)+2rem)] w-72 flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
-                <div className="h-(--top-spacing) shrink-0" />
+            <div className="sticky top-14 z-30 ml-auto hidden h-[calc(100svh-5.5rem)] w-72 flex-col gap-4 overflow-hidden overscroll-none pt-2 pb-8 xl:flex">
                 <div className="no-scrollbar mx-8 overflow-y-auto">
                     <DocsTableOfContents contentKey={page.slug} />
                 </div>

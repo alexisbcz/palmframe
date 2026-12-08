@@ -19,7 +19,15 @@ import { useTheme } from '@/hooks/use-theme';
 import { cn } from '@/lib/utils';
 import type { SharedProps } from '@/types';
 
-export function CommandMenu({ navItems }: { navItems: { href: string; label: string }[] }) {
+export function CommandMenu({
+    navItems,
+    label,
+    className,
+}: {
+    navItems: { href: string; label: string }[];
+    label?: string;
+    className?: string;
+}) {
     const { docs } = usePage<SharedProps>().props;
     const { setTheme } = useTheme();
     const [open, setOpen] = useState(false);
@@ -50,12 +58,17 @@ export function CommandMenu({ navItems }: { navItems: { href: string; label: str
                 variant="secondary"
                 className={cn(
                     'relative h-8 w-full justify-start bg-surface pl-2.5 font-normal text-muted-foreground shadow-none sm:pr-12 md:w-48 lg:w-56 xl:w-64 dark:bg-card',
+                    className,
                 )}
                 onClick={() => setOpen(true)}
             >
                 <HugeiconsIcon icon={Search01Icon} strokeWidth={2} />
-                <span className="hidden lg:inline-flex">Search documentation...</span>
-                <span className="inline-flex lg:hidden">Search...</span>
+                {label ?? (
+                    <>
+                        <span className="hidden lg:inline-flex">Search documentation...</span>
+                        <span className="inline-flex lg:hidden">Search...</span>
+                    </>
+                )}
                 <KbdGroup className="absolute top-1.5 right-1.5 hidden sm:flex">
                     <Kbd>⌘</Kbd>
                     <Kbd>K</Kbd>
