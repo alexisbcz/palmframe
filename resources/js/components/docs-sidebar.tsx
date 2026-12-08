@@ -1,3 +1,5 @@
+import { BookOpen01Icon, DashboardSquare01Icon, Folder01Icon, Rocket01Icon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import { Link, usePage } from '@inertiajs/react';
 
 import { CommandMenu } from '@/components/command-menu';
@@ -22,6 +24,21 @@ const TOP_LEVEL_SECTIONS = [
     { href: ROUTES.DOCS_INSTALLATION, name: 'Installation' },
     { href: ROUTES.DOCS_COMPONENTS, name: 'Components' },
 ];
+
+const SECTION_ICONS: Record<string, IconSvgElement> = {
+    Documentation: BookOpen01Icon,
+    'Get Started': Rocket01Icon,
+    Components: DashboardSquare01Icon,
+};
+
+function SectionLabel({ title }: { title: string }) {
+    return (
+        <SidebarGroupLabel className="gap-2">
+            <HugeiconsIcon icon={SECTION_ICONS[title] ?? Folder01Icon} strokeWidth={2} />
+            {title}
+        </SidebarGroupLabel>
+    );
+}
 
 function MenuLink({ href, label, active }: { href: string; label: string; active: boolean }) {
     return (
@@ -63,7 +80,7 @@ export function DocsSidebar() {
             </SidebarHeader>
             <SidebarContent className="no-scrollbar">
                 <SidebarGroup>
-                    <SidebarGroupLabel>Documentation</SidebarGroupLabel>
+                    <SectionLabel title="Documentation" />
                     <SidebarGroupContent>
                         <SidebarMenu className="gap-1">
                             {TOP_LEVEL_SECTIONS.map(({ href, name }) => (
@@ -74,7 +91,7 @@ export function DocsSidebar() {
                 </SidebarGroup>
                 {sections.map((section) => (
                     <SidebarGroup key={section.title}>
-                        <SidebarGroupLabel>{section.title}</SidebarGroupLabel>
+                        <SectionLabel title={section.title} />
                         <SidebarGroupContent>
                             <SidebarMenu className="gap-1">
                                 {section.pages.map((doc) => (
