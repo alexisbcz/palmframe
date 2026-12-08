@@ -22,10 +22,14 @@ export function findItem(name: string) {
     return registryItems.find((item) => item.name === name);
 }
 
-/** The component an item's first file exports, used for live previews. */
+/**
+ * The component used for an item's live preview: its demo in an `examples`
+ * folder next to it when there is one, otherwise what its first file exports.
+ */
 export function previewOf(name: string): ComponentType | undefined {
     const path = findItem(name)?.files[0]?.path;
-    const mod = path ? modules[`../../../${path}`] : undefined;
+    const demo = path?.replace(/[^/]+\.tsx$/, `examples/${name}-demo.tsx`);
+    const mod = (demo && modules[`../../../${demo}`]) || (path ? modules[`../../../${path}`] : undefined);
 
     return Object.values(mod ?? {}).find((value): value is ComponentType => typeof value === 'function');
 }

@@ -1,0 +1,47 @@
+---
+title: Inset Card
+description: A card whose content sits inset in a muted shell, with a footer strip for hints and actions.
+---
+
+<ComponentPreview name="inset-card" />
+
+## Installation
+
+<InstallCommand name="inset-card" />
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { InsetCard } from "@/components/ui/inset-card";
+
+export function ProfileCard() {
+  return (
+    <InsetCard
+      title="Profile"
+      description="How you appear across the app."
+      footer={
+        <>
+          <p>Member since March 2026</p>
+          <Button size="sm">Save</Button>
+        </>
+      }
+    >
+      {/* Your fields */}
+    </InsetCard>
+  );
+}
+```
+
+Pass `onSubmit` to render the card as a `<form>`, so a submit button in the footer submits the fields inside it.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `title` | `ReactNode` | The card's heading. |
+| `description` | `ReactNode` | Muted text under the title. |
+| `action` | `ReactNode` | Shown at the top right of the header, such as a badge. |
+| `footer` | `ReactNode` | The strip under the card. Lays out its children with space between them: a hint on the left, actions on the right. |
+| `onSubmit` | `FormEventHandler` | Renders the card as a form and handles its submission. |
+| `id`, `className` | `string` | Applied to the outer shell. |

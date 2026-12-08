@@ -34,7 +34,7 @@ func Sections() []Section {
 	return sections
 }
 
-// Find returns the page at the given slug, such as "" or "components/your-component".
+// Find returns the page at the given slug, such as "" or "components/inset-card".
 func Find(slug string) (Page, bool) {
 	for _, page := range All() {
 		if page.Slug == slug {

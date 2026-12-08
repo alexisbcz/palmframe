@@ -4,15 +4,15 @@
     "homepage": "http://localhost:8000",
     "items": [
         {
-            "name": "your-component",
+            "name": "inset-card",
             "type": "registry:ui",
-            "title": "Your Component",
-            "description": "A placeholder component. Replace this with your custom shadcn component.",
+            "title": "Inset Card",
+            "description": "A card whose content sits inset in a muted shell, with a footer strip for hints and actions. Turns into a form when given onSubmit.",
             "files": [
                 {
-                    "path": "registry/new-york/your-component.tsx",
+                    "path": "registry/new-york/inset-card.tsx",
                     "type": "registry:ui",
-                    "target": "components/ui/your-component.tsx"
+                    "target": "components/ui/inset-card.tsx"
                 }
             ]
         }

@@ -46,5 +46,5 @@ func TestLLMsTxtListsEveryDocsPage(t *testing.T) {
 	client := tests.New(t)
 	httpclienttest.New(client).PreventStrayRequests()
 
-	client.Get("/llms.txt").AssertOK().AssertSee("/docs/components/your-component.md")
+	client.Get("/llms.txt").AssertOK().AssertSee("/docs/components/inset-card.md")
 }

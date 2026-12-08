@@ -21,7 +21,7 @@ export function CommandBox({ className }: { className?: string }) {
         return () => clearInterval(timer);
     }, []);
 
-    const name = names[index] ?? 'your-component';
+    const name = names[index] ?? 'inset-card';
 
     return (
         <div

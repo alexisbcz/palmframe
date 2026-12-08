@@ -65,14 +65,9 @@ export function DocsSidebar() {
                 <SidebarGroup>
                     <SidebarGroupLabel>Docs</SidebarGroupLabel>
                     <SidebarGroupContent>
-                        <SidebarMenu>
+                        <SidebarMenu className="gap-1">
                             {TOP_LEVEL_SECTIONS.map(({ href, name }) => (
-                                <MenuLink
-                                    key={href}
-                                    href={href}
-                                    label={name}
-                                    active={href === ROUTES.DOCS ? pathname === href : pathname.startsWith(href)}
-                                />
+                                <MenuLink key={href} href={href} label={name} active={pathname === href} />
                             ))}
                         </SidebarMenu>
                     </SidebarGroupContent>
@@ -81,7 +76,7 @@ export function DocsSidebar() {
                     <SidebarGroup key={section.title}>
                         <SidebarGroupLabel>{section.title}</SidebarGroupLabel>
                         <SidebarGroupContent>
-                            <SidebarMenu>
+                            <SidebarMenu className="gap-1">
                                 {section.pages.map((doc) => (
                                     <MenuLink
                                         key={doc.url}
