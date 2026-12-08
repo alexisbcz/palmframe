@@ -75,7 +75,7 @@ function highlight(pre: Element & { children: [Element] }): Element {
                     {
                         type: 'element',
                         tagName: 'code',
-                        properties: { dataLanguage: lang },
+                        properties: { dataLanguage: lang, ...lineNumbersOf(lines.length) },
                         children,
                     },
                 ],
@@ -107,4 +107,13 @@ function styleOf(style: Record<string, string> | undefined) {
     return Object.entries(style ?? {})
         .map(([property, value]) => `${property}:${value}`)
         .join(';');
+}
+
+function lineNumbersOf(count: number) {
+    return count > 1
+        ? {
+              dataLineNumbers: '',
+              style: `--line-number-width:${String(count).length}ch`,
+          }
+        : {};
 }

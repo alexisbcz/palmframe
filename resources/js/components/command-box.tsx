@@ -2,6 +2,7 @@ import { usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 
 import { CopyButton } from '@/components/copy-button';
+import { PackageManagerIcon } from '@/components/package-manager-icon';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PACKAGE_MANAGERS, usePackageManager, type PackageManager } from '@/hooks/use-package-manager';
 import { registryItems } from '@/lib/registry';
@@ -39,6 +40,7 @@ export function CommandBox({ className }: { className?: string }) {
                     <TabsList variant="line" className="h-8 bg-transparent p-0">
                         {Object.keys(PACKAGE_MANAGERS).map((pm) => (
                             <TabsTrigger key={pm} value={pm} className="px-2 font-mono text-xs">
+                                <PackageManagerIcon name={pm as PackageManager} />
                                 {pm}
                             </TabsTrigger>
                         ))}

@@ -218,6 +218,17 @@
         color: var(--hls-dark);
     }
 
+    [data-line-numbers] {
+        counter-reset: line;
+    }
+
+    [data-line-numbers] > span::before {
+        @apply mr-4 inline-block text-right text-code-foreground/40 select-none;
+        counter-increment: line;
+        content: counter(line);
+        width: var(--line-number-width, 2ch);
+    }
+
     [data-highlighted-line] {
         @apply bg-code-highlight;
     }

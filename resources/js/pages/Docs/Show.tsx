@@ -42,8 +42,8 @@ export default function Show({ page, previous, next }: Props) {
 
     return (
         <div data-slot="docs" className="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full">
-            <div className="flex min-w-0 flex-1 flex-col">
-                <div className="mx-auto flex w-full max-w-2xl min-w-0 flex-1 flex-col gap-8 px-4 pt-2 pb-6 text-neutral-800 md:px-0 lg:pb-8 dark:text-neutral-300">
+            <div className="flex min-w-0 flex-1 flex-col px-4 md:px-6">
+                <div className="mx-auto flex w-full max-w-2xl min-w-0 flex-1 flex-col gap-8 pt-2 pb-6 text-neutral-800 lg:pb-8 dark:text-neutral-300">
                     <div className="flex flex-col gap-2">
                         <nav
                             aria-label="Breadcrumb"
@@ -109,7 +109,7 @@ export default function Show({ page, previous, next }: Props) {
                         <MDXProvider components={mdxComponents}>{Content ? <Content /> : null}</MDXProvider>
                     </div>
                 </div>
-                <div className="mx-auto hidden h-16 w-full max-w-2xl items-center gap-2 px-4 sm:flex md:px-0">
+                <div className="mx-auto hidden h-16 w-full max-w-2xl items-center gap-2 sm:flex">
                     {previous && (
                         <Button
                             variant="secondary"
